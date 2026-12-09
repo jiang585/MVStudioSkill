@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "dark-neon",
+  "name": "深色霓虹",
+  "builtin": true,
+  "source": {
+    "refs": [],
+    "learnedBy": "mv-studio-builtin",
+    "date": "2026-12-08"
+  },
+  "palette": {
+    "ground": { "c": "oklch(0.16 0.034 268)", "w": 0.60 },
+    "ink": { "c": "oklch(0.93 0.022 220)", "w": 0.08 },
+    "main": [
+      { "c": "oklch(0.56 0.145 250)", "w": 0.16 },
+      { "c": "oklch(0.48 0.165 302)", "w": 0.10 }
+    ],
+    "accent": [
+      { "c": "oklch(0.79 0.165 198)", "w": 0.04 },
+      { "c": "oklch(0.70 0.22 350)", "w": 0.02 }
+    ],
+    "light": { "c": "oklch(0.96 0.04 200)" }
+  },
+  "tone": {
+    "ground": "dark",
+    "key": 0.22,
+    "contrast": 0.82,
+    "satProfile": "accents-only"
+  },
+  "surface": {
+    "kind": "film",
+    "amount": 0.28,
+    "scale": 1.3,
+    "animated": true
+  },
+  "edge": {
+    "softness": 0.25,
+    "line": {
+      "presence": 0.55,
+      "weight": 0.45,
+      "color": "ink",
+      "wobble": 0.18
+    }
+  },
+  "fill": {
+    "kind": "gradient",
+    "bleed": 0.22,
+    "texture": 0.25
+  },
+  "light": {
+    "glow": 0.82,
+    "bloom": 0.45,
+    "direction": "center"
+  },
+  "depth": {
+    "atmosphere": 0.48
+  },
+  "shape": {
+    "roundness": 0.35,
+    "geometric": 0.72,
+    "density": 0.48
+  },
+  "motion": {
+    "energy": 0.78,
+    "boilFps": 12,
+    "camera": "snappy",
+    "cutRate": "fast"
+  },
+  "type": {
+    "display": { "file": "fonts/display.ttf", "fallback": "\"Source Han Sans CN\", \"Noto Sans SC\", \"SimHei\", sans-serif", "weight": 800, "tracking": 0.06 },
+    "lyric": { "file": "fonts/lyric.ttf", "fallback": "\"Source Han Sans CN\", \"Noto Sans SC\", \"SimHei\", sans-serif", "weight": 500, "tracking": 0.04 }
+  },
+  "notes": {
+    "artDirection": "深夜霓虹胶片感：大面积深靛蓝暗底压住画面，高饱和青色与洋红只占 5% 以下作强焦点光斑，细颗粒动态胶片质感。",
+    "avoid": ["满屏彩虹渐变", "全屏滥用高强度 glow 糊成一片", "亮色底"],
+    "signature": "暗部克制深邃，高光只落在一个主焦点或节奏鼓点上"
+  },
+  "modeHints": {
+    "watercolor": { "free": "暗底改用高不透明度水粉厚涂 + 局部加法 glow，不做半透明颜料混黑" },
+    "vinyl": { "free": "黑胶边缘扫过青/品红双色反射光带，唱盘周围有微妙暗光晕" },
+    "visualizer": { "free": "极简细线波形或星环频谱，只在 kick 触发单点爆亮" },
+    "kinetic_type": { "free": "高对比粗无衬线大字切屏，少量青红描边/色差强调关键词" }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "id": "ink-wash",
+  "name": "淡墨宣纸",
+  "builtin": true,
+  "source": {
+    "refs": [],
+    "learnedBy": "mv-studio-builtin",
+    "date": "2026-12-08"
+  },
+  "palette": {
+    "ground": { "c": "oklch(0.948 0.014 92)", "w": 0.62 },
+    "ink": { "c": "oklch(0.19 0.012 260)", "w": 0.14 },
+    "main": [
+      { "c": "oklch(0.52 0.025 245)", "w": 0.14 },
+      { "c": "oklch(0.72 0.022 210)", "w": 0.07 }
+    ],
+    "accent": [
+      { "c": "oklch(0.54 0.185 28)", "w": 0.025 },
+      { "c": "oklch(0.64 0.085 162)", "w": 0.005 }
+    ],
+    "light": { "c": "oklch(0.985 0.008 90)" }
+  },
+  "tone": {
+    "ground": "light",
+    "key": 0.82,
+    "contrast": 0.68,
+    "satProfile": "muted"
+  },
+  "surface": {
+    "kind": "paper",
+    "amount": 0.46,
+    "scale": 1.25,
+    "animated": false
+  },
+  "edge": {
+    "softness": 0.72,
+    "line": {
+      "presence": 0.70,
+      "weight": 0.55,
+      "color": "ink",
+      "wobble": 0.45
+    }
+  },
+  "fill": {
+    "kind": "wash",
+    "bleed": 0.68,
+    "texture": 0.62
+  },
+  "light": {
+    "glow": 0.18,
+    "bloom": 0.08,
+    "direction": "top-right"
+  },
+  "depth": {
+    "atmosphere": 0.74
+  },
+  "shape": {
+    "roundness": 0.58,
+    "geometric": 0.14,
+    "density": 0.26
+  },
+  "motion": {
+    "energy": 0.32,
+    "boilFps": 12,
+    "camera": "floaty",
+    "cutRate": "slow"
+  },
+  "type": {
+    "display": { "file": "fonts/display.ttf", "fallback": "\"STXingkai\", \"STKaiTi\", \"KaiTi\", \"Noto Serif SC\", serif", "weight": 700, "tracking": 0.10 },
+    "lyric": { "file": "fonts/lyric.ttf", "fallback": "\"STKaiTi\", \"KaiTi\", \"Noto Serif SC\", serif", "weight": 400, "tracking": 0.08 }
+  },
+  "notes": {
+    "artDirection": "中式写意水墨与大量留白：宣纸底占画面 60% 以上，浓淡墨分五色，全片仅用一抹朱砂印泥红点醒视觉中心。",
+    "avoid": ["画面塞满无留白", "高饱和赛博荧光色", "过度频繁的硬切"],
+    "signature": "大幅留白、远山淡墨空气透视与一枚朱砂红点缀"
+  },
+  "modeHints": {
+    "vinyl": { "free": "黑胶化作水墨砚盘或古铜圆镜，唱针如一枝折梅" },
+    "visualizer": { "free": "频谱化作连绵淡墨远山或水波涟漪，不用硬边柱子" },
+    "lyrics": { "free": "竖排或疏朗横排楷书，关键词旁可落一枚小朱砂印" },
+    "kinetic_type": { "free": "大字如飞白挥毫，慢入慢出，留足呼吸停顿" }
+  }
+}

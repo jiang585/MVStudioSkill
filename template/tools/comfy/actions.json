@@ -1,0 +1,175 @@
+{
+  "version": "v3",
+  "note": "内置 V3 动作模板库：采用【锚点关键帧（最多1跳）+ 相邻干净锚点双参考中割】两段法，杜绝多跳链式漂移。",
+  "actions": {
+    "run": {
+      "mode": "loop",
+      "fps": 10,
+      "usePoseGuide": true,
+      "frames": ["contact_r", "down_r", "pass_r", "up_r", "contact_l", "down_l", "pass_l", "up_l"],
+      "anchors": [
+        { "key": "contact_r", "desc": "面向右侧奔跑，近侧右腿向前大步迈出着地、远侧左腿在身后伸展蹬离，远侧左臂前摆、近侧右臂后摆" },
+        { "key": "pass_r", "desc": "近侧右腿垂直支撑踩地，远侧左腿屈膝向前收起，双臂在身侧交错过渡" },
+        { "key": "down_l", "desc": "远侧左腿向前落地微屈缓冲，近侧右腿在身后收起，近侧右臂明显向前摆至胸前、远侧左臂后摆" },
+        { "key": "pass_l", "desc": "远侧左腿垂直支撑踩地，近侧右腿高高抬起膝盖向前跨步，近侧右臂前摆、远侧左臂后摆" }
+      ],
+      "inbetweens": [
+        { "key": "down_r", "prev": "contact_r", "next": "pass_r", "desc": "右腿落地微屈承重缓冲、左腿离地屈膝收腿的平滑中割" },
+        { "key": "up_r", "prev": "pass_r", "next": "down_l", "desc": "右腿后蹬双脚离地腾空、左膝高抬向前迈出、右臂前摆的跃起中割" },
+        { "key": "contact_l", "prev": "down_l", "next": "pass_l", "desc": "左腿大幅前迈着地、右腿后伸、右臂明显前挥胸前、左臂后摆的对称着地帧" },
+        { "key": "up_l", "prev": "pass_l", "next": "contact_r", "desc": "左腿后蹬双脚离地腾空、右膝高抬向前迈出、左臂前摆的跃起中割" }
+      ]
+    },
+    "walk": {
+      "mode": "loop",
+      "fps": 8,
+      "usePoseGuide": true,
+      "frames": ["contact_r", "down_r", "pass_r", "up_r", "contact_l", "down_l", "pass_l", "up_l"],
+      "anchors": [
+        { "key": "contact_r", "desc": "自然漫步，右脚前迈脚跟着地，左脚后蹬，左臂轻前摆、右臂轻后摆" },
+        { "key": "pass_r", "desc": "右腿直立支撑，左脚轻提越过中线，双臂自然下垂交错" },
+        { "key": "contact_l", "desc": "左脚前迈脚跟着地，右脚后蹬，右臂轻前摆、左臂轻后摆" },
+        { "key": "pass_l", "desc": "左腿直立支撑，右脚轻提越过中线，双臂自然交错" }
+      ],
+      "inbetweens": [
+        { "key": "down_r", "prev": "contact_r", "next": "pass_r", "desc": "右脚踩实微屈缓冲、重心微降的步态中割" },
+        { "key": "up_r", "prev": "pass_r", "next": "contact_l", "desc": "右脚踮起推进、左脚前伸准备落地的步态中割" },
+        { "key": "down_l", "prev": "contact_l", "next": "pass_l", "desc": "左脚踩实微屈缓冲、重心微降的步态中割" },
+        { "key": "up_l", "prev": "pass_l", "next": "contact_r", "desc": "左脚踮起推进、右脚前伸准备落地的步态中割" }
+      ]
+    },
+    "idle_breath": {
+      "mode": "pingpong",
+      "fps": 3,
+      "frames": ["f1", "f2", "f3", "f4"],
+      "anchors": [
+        { "key": "f1", "desc": "安静站立初始姿态，肩颈放松，发丝与衣角自然垂落" },
+        { "key": "f4", "desc": "轻吸一口气并迎来一阵清风，胸肩微舒展、发丝与衣摆轻盈向右上方飘扬" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f4", "desc": "微风初起，发梢与袖口微微抬动" },
+        { "key": "f3", "prev": "f2", "next": "f4", "desc": "风势增强，衣摆和碎发继续柔和扬起" }
+      ]
+    },
+    "turn_head": {
+      "mode": "once+idle",
+      "fps": 3,
+      "frames": ["f1", "f2", "f3", "f4", "f5"],
+      "anchors": [
+        { "key": "f1", "desc": "安静低眸背侧影，凝视前方下方" },
+        { "key": "f3", "desc": "缓缓抬首回眸侧望，目光柔和亮起，发丝随转头轻甩" },
+        { "key": "f5", "desc": "完全回头露出温柔浅笑，清风吹起发梢与衣领（可与 f4 做风动微循环）" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f3", "desc": "下颌微抬、肩颈刚开始转向的过渡帧" },
+        { "key": "f4", "prev": "f3", "next": "f5", "desc": "笑意渐浓、发丝回落稳定的过渡帧" }
+      ]
+    },
+    "reach": {
+      "mode": "once+idle",
+      "fps": 4,
+      "frames": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "anchors": [
+        { "key": "f1", "desc": "双臂自然垂于身侧，微微仰望前方光亮" },
+        { "key": "f4", "desc": "双臂或单臂舒展向前上方高高伸出、五指轻张迎接微光，衣袖向后滑落" },
+        { "key": "f6", "desc": "保持温柔伸手姿态，微风吹动发丝与衣摆轻盈飘动（与 f5 构成风动微循环）" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f4", "desc": "手臂刚刚抬起至胸前的起势帧" },
+        { "key": "f3", "prev": "f2", "next": "f4", "desc": "手臂继续上举、肩背舒展的中段帧" },
+        { "key": "f5", "prev": "f4", "next": "f6", "desc": "伸手到位后的自然随动缓冲帧" }
+      ]
+    },
+    "wave": {
+      "mode": "pingpong",
+      "fps": 5,
+      "frames": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "anchors": [
+        { "key": "f1", "desc": "抬起右手至肩侧准备挥手，面带温柔笑意" },
+        { "key": "f3", "desc": "右手高举向左上方轻快摆动，袖口随惯性飘拂" },
+        { "key": "f6", "desc": "右手向右外侧舒展挥开，发丝轻扬" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f3", "desc": "手腕上扬过渡帧" },
+        { "key": "f4", "prev": "f3", "next": "f6", "desc": "手掌过顶中立过渡帧" },
+        { "key": "f5", "prev": "f4", "next": "f6", "desc": "手掌向右摆落过渡帧" }
+      ]
+    },
+    "hug": {
+      "mode": "once+idle",
+      "fps": 3,
+      "frames": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "anchors": [
+        { "key": "f1", "desc": "两人相距半步温柔对视，彼此微微张开双臂" },
+        { "key": "f4", "desc": "两人向前靠近紧紧温柔相拥，头轻靠在对方肩侧，衣摆轻合" },
+        { "key": "f6", "desc": "安稳相拥中随微风呼吸轻微晃动，发丝与衣角柔和轻拂（与 f5 构成循环）" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f4", "desc": "迈步走近、双臂环抱起势的过渡帧" },
+        { "key": "f3", "prev": "f2", "next": "f4", "desc": "即将拥入怀中的轻柔贴近帧" },
+        { "key": "f5", "prev": "f4", "next": "f6", "desc": "相拥收紧后的温暖呼吸微动帧" }
+      ]
+    },
+    "look_up": {
+      "mode": "once+idle",
+      "fps": 3,
+      "frames": ["f1", "f2", "f3", "f4", "f5"],
+      "anchors": [
+        { "key": "f1", "desc": "平视远方，神态安静沉思" },
+        { "key": "f3", "desc": "缓缓仰起头望向高空星海/晚霞，下颌抬高，脖颈舒展" },
+        { "key": "f5", "desc": "继续温柔仰望天空，微风拂起发丝与衣领（与 f4 构成微循环）" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f3", "desc": "眼神开始上移、微微抬头的过渡帧" },
+        { "key": "f4", "prev": "f3", "next": "f5", "desc": "仰望定格后柔和呼吸的过渡帧" }
+      ]
+    },
+    "cut_once": {
+      "mode": "once+idle",
+      "fps": 4,
+      "frames": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "anchors": [
+        { "key": "f1", "desc": "手持剪刀轻轻张开刀刃，对准前方细光丝蓄力" },
+        { "key": "f4", "desc": "剪刀清脆合拢剪断光丝瞬间，手腕轻扬，衣袖微震" },
+        { "key": "f6", "desc": "放松垂下手腕目送光绒飘散，发丝与衣袖随微风轻动（与 f5 构成微循环）" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f4", "desc": "刀刃张至最大准备合拢的蓄力帧" },
+        { "key": "f3", "prev": "f2", "next": "f4", "desc": "刀刃急速半合的动感中割帧" },
+        { "key": "f5", "prev": "f4", "next": "f6", "desc": "剪断后手腕柔和收势的随动帧" }
+      ]
+    },
+    "hold_hands_walk": {
+      "mode": "loop",
+      "fps": 8,
+      "frames": ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8"],
+      "anchors": [
+        { "key": "f1", "desc": "一大一小牵手向右漫步：大人迈右脚、小孩轻快迈左脚，牵手处轻扬" },
+        { "key": "f3", "desc": "大人右腿支撑、小孩跨步腾跃，两人衣摆飘起" },
+        { "key": "f5", "desc": "大人迈左脚、小孩迈右脚，牵手手臂自然前摆" },
+        { "key": "f7", "desc": "大人左腿支撑、小孩欢快小步跟进" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f3", "desc": "步态缓冲过渡帧" },
+        { "key": "f4", "prev": "f3", "next": "f5", "desc": "换脚推进过渡帧" },
+        { "key": "f6", "prev": "f5", "next": "f7", "desc": "另一侧缓冲过渡帧" },
+        { "key": "f8", "prev": "f7", "next": "f1", "desc": "衔接回起始步态的推进帧" }
+      ]
+    },
+    "sit_down": {
+      "mode": "once+idle",
+      "fps": 4,
+      "frames": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "anchors": [
+        { "key": "f1", "desc": "站在长椅/草坡前微微转身准备落座" },
+        { "key": "f4", "desc": "屈膝坐下，双手轻放膝侧，衣摆自然铺开" },
+        { "key": "f6", "desc": "安稳坐着望向远方，清风轻拂发丝与衣角（与 f5 构成微循环）" }
+      ],
+      "inbetweens": [
+        { "key": "f2", "prev": "f1", "next": "f4", "desc": "屈膝下蹲中段过渡帧" },
+        { "key": "f3", "prev": "f2", "next": "f4", "desc": "即将落座的缓冲过渡帧" },
+        { "key": "f5", "prev": "f4", "next": "f6", "desc": "落座后轻柔呼气放松的过渡帧" }
+      ]
+    }
+  }
+}
